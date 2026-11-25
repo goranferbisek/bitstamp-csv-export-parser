@@ -38,10 +38,18 @@ public class ArgumentsValidatorTest : IDisposable
     }
 
     [Fact]
-    public void FilePathGiven_PathNotValid_ExitCode()
+    public void FilePathGiven_PathNotValid_ExitCodeFileNotFound()
     {
         var missingPath = Path.Combine(_tempDir, "missing.csv");
         var exitCode = ArgumentsValidator.Validate([missingPath]);
         Assert.Equal(ExitCode.FileNotFound, exitCode);
+    }
+    
+    [Fact]
+    public void FilePathGiven_PathIsValid_ExitCodeSuccess()
+    {
+        var tempFile = CreateTempFile("temp.csv");
+        var exitCode = ArgumentsValidator.Validate([tempFile]);
+        Assert.Equal(ExitCode.Success, exitCode);
     }
 }
