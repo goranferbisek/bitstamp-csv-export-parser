@@ -2,8 +2,12 @@
 
 namespace BitstampCsvParser.Tests;
 
-public class ArgumentsValidatorTest
+public class ArgumentsValidatorTest : IDisposable
 {
+    private readonly string _tempDir = Directory.CreateTempSubdirectory().FullName;
+
+    public void Dispose() => Directory.Delete(_tempDir, true);
+
     [Fact]
     public void Empty_ArgsArray_PrintsUsageMessage_ExitCodeMissingArguments()
     {
@@ -24,5 +28,20 @@ public class ArgumentsValidatorTest
         {
             Console.SetError(originalError);
         }
+    }
+
+    private string CreateTempFile(string name)
+    {
+        var path = Path.Combine(_tempDir, name);
+        File.WriteAllText(path, "value1,value2,value3");
+        return path;
+    }
+
+    [Fact]
+    public void FilePathGiven_PathNotValid_ExitCode()
+    {
+        var missingPath = Path.Combine(_tempDir, "missing.csv");
+        var exitCode = ArgumentsValidator.Validate([missingPath]);
+        Assert.Equal(ExitCode.FileNotFound, exitCode);
     }
 }
