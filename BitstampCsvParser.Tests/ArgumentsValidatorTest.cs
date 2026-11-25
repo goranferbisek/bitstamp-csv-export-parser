@@ -60,4 +60,12 @@ public class ArgumentsValidatorTest : IDisposable
         var exitCode = ArgumentsValidator.Validate([tempFile]);
         Assert.Equal(ExitCode.InvalidFileType, exitCode);
     }
+    
+    [Fact]
+    public void CheckCsvFileExtensionFirst_CheckFileExistsSecond()
+    {
+        var nonExistentCsvFilePath = "nonexistent.txt";
+        var exitCode = ArgumentsValidator.Validate([nonExistentCsvFilePath]);
+        Assert.Equal(ExitCode.InvalidFileType, exitCode);
+    }
 }

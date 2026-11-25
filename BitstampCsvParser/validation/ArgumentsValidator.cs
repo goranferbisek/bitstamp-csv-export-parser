@@ -6,16 +6,16 @@ public static class ArgumentsValidator
     {
         if (args.Length == 1)
         {
-            if (!File.Exists(args[0]))
-            {
-                Console.Error.WriteLine($"File not found: '{args[0]}'");
-                return ExitCode.FileNotFound;
-            }
-            
             if (Path.GetExtension(args[0]) != ".csv")
             {
                 Console.Error.WriteLine($"Invalid file type: '{args[0]}'. Must be '.csv'");
                 return ExitCode.InvalidFileType;
+            }
+            
+            if (!File.Exists(args[0]))
+            {
+                Console.Error.WriteLine($"File not found: '{args[0]}'");
+                return ExitCode.FileNotFound;
             }
         }
 
