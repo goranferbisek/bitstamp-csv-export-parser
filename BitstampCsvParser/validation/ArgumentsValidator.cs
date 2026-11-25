@@ -1,6 +1,6 @@
 namespace BitstampCsvParser.validation;
 
-public class ArgumentsValidator
+public static class ArgumentsValidator
 {
     public static ExitCode Validate(string[] args)
     {
@@ -10,6 +10,12 @@ public class ArgumentsValidator
             {
                 Console.Error.WriteLine($"File not found: '{args[0]}'");
                 return ExitCode.FileNotFound;
+            }
+            
+            if (Path.GetExtension(args[0]) != ".csv")
+            {
+                Console.Error.WriteLine($"Invalid file type: '{args[0]}'. Must be '.csv'");
+                return ExitCode.InvalidFileType;
             }
         }
 

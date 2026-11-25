@@ -52,4 +52,12 @@ public class ArgumentsValidatorTest : IDisposable
         var exitCode = ArgumentsValidator.Validate([tempFile]);
         Assert.Equal(ExitCode.Success, exitCode);
     }
+    
+    [Fact]
+    public void FilePathGiven_PathHasCsvExtension_ExitCodeInvalidFileType()
+    {
+        var tempFile = CreateTempFile("temp.text");
+        var exitCode = ArgumentsValidator.Validate([tempFile]);
+        Assert.Equal(ExitCode.InvalidFileType, exitCode);
+    }
 }
