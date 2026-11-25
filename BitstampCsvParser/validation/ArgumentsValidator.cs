@@ -4,6 +4,15 @@ public class ArgumentsValidator
 {
     public static ExitCode Validate(string[] args)
     {
+        if (args.Length == 1)
+        {
+            if (!File.Exists(args[0]))
+            {
+                Console.Error.WriteLine($"File not found: '{args[0]}'");
+                return ExitCode.FileNotFound;
+            }
+        }
+
         if (args.Length == 0)
         {
             Console.Error.WriteLine("Please provide a file path as an argument.");
