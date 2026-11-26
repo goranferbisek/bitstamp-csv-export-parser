@@ -21,7 +21,7 @@ public class ArgumentsValidatorTest : IDisposable
             string[] args = [];
             var exitCode = ArgumentsValidator.Validate(args);
 
-            Assert.Equal(ExitCode.MissingArguments, exitCode);
+            Assert.Equal(ExitCode.InvalidArguments, exitCode);
             Assert.Contains("Please provide a file path as an argument", writer.ToString());
         }
         finally
@@ -68,4 +68,11 @@ public class ArgumentsValidatorTest : IDisposable
         var exitCode = ArgumentsValidator.Validate([nonExistentCsvFilePath]);
         Assert.Equal(ExitCode.InvalidFileType, exitCode);
     }
+
+    [Fact]
+    private void GivenMoreThanOneArgument_ReturnError()
+    {
+        var exitCode = ArgumentsValidator.Validate(["arg1", "arg2"]);
+        Assert.Equal(ExitCode.InvalidArguments, exitCode);
+    }   
 }
